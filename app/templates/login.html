@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}IT Desk login{% endblock %}
+{% block content %}
+<h1>IT Desk login</h1>
+<p class="lede">Log in to see the tickets.</p>
+<form method="post" class="panel form" novalidate>
+  {{ form.hidden_tag() }}
+  {% for field in [form.username, form.password] %}
+  <label for="{{ field.id }}">{{ field.label.text }}
+    {{ field() }}
+    {% for error in field.errors %}<span class="err">{{ error }}</span>{% endfor %}
+  </label>
+  {% endfor %}
+  <div>{{ form.submit(class="btn") }}</div>
+</form>
+{% endblock %}

@@ -19,10 +19,19 @@
         <a href="{{ url_for('main.log_ticket') }}">Log a ticket</a>
 
         <a href="{{ url_for('main.dashboard') }}">IT Desk</a>
-
+        {% if session.it_user_id %}
+        <a href="{{ url_for('main.logout') }}">Log out ({{ session.it_user_name }})</a>
+        {% else %}
+        <a href="{{ url_for('main.login') }}">Log in</a>
+        {% endif %}
       </nav>
     </header>
     <main>
+      {% with messages = get_flashed_messages() %}
+      {% for message in messages %}
+      <p class="flash">{{ message }}</p>
+      {% endfor %}
+      {% endwith %}
       {% block content %}{% endblock %}
     </main>
     <footer>ITS Flow &middot; IT Service Flow</footer>

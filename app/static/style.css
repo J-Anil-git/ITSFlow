@@ -95,3 +95,6 @@ textarea { min-height: 140px; resize: vertical; }
   .detail dl { grid-template-columns: 1fr; gap: 4px; }
   .detail dd { margin-bottom: 12px; }
 }
+
+/* Flash messages (login, logout) */
+.flash { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; margin: 0 0 18px; font-weight: 500; }

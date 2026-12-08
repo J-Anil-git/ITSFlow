@@ -1,5 +1,5 @@
 from flask_wtf import FlaskForm
-from wtforms import SelectField, StringField, SubmitField, TextAreaField
+from wtforms import PasswordField, SelectField, StringField, SubmitField, TextAreaField
 from wtforms.validators import DataRequired, Length
 
 
@@ -9,3 +9,9 @@ class TicketForm(FlaskForm):
                              validators=[DataRequired(message="Choose your department.")])
     description = TextAreaField("Issue description", validators=[DataRequired(), Length(max=1000)])
     submit = SubmitField("Send ticket")
+
+
+class LoginForm(FlaskForm):
+    username = StringField("Username", validators=[DataRequired(), Length(max=30)])
+    password = PasswordField("Password", validators=[DataRequired()])
+    submit = SubmitField("Log in")
