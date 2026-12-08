@@ -15,3 +15,9 @@ class LoginForm(FlaskForm):
     username = StringField("Username", validators=[DataRequired(), Length(max=30)])
     password = PasswordField("Password", validators=[DataRequired()])
     submit = SubmitField("Log in")
+
+
+class UpdateTicketForm(FlaskForm):
+    status = SelectField("Status", choices=["Open", "In Progress", "Resolved"])
+    assigned_to = SelectField("Assign to", coerce=int)
+    submit = SubmitField("Save changes")
