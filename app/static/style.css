@@ -98,3 +98,10 @@ textarea { min-height: 140px; resize: vertical; }
 
 /* Flash messages (login, logout) */
 .flash { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; margin: 0 0 18px; font-weight: 500; }
+
+/* Update ticket form (status and assignee side by side) */
+.update { grid-template-columns: 1fr 1fr; align-items: end; }
+.update > div { grid-column: 1 / -1; }
+@media (max-width: 520px) {
+  .update { grid-template-columns: 1fr; }
+}

@@ -4,7 +4,7 @@ from flask import Blueprint, flash, redirect, render_template, session, url_for
 from werkzeug.security import check_password_hash
 
 from app import db
-from app.forms import LoginForm, TicketForm
+from app.forms import LoginForm, TicketForm, UpdateTicketForm
 from app.models import Department, ITUser, Ticket
 
 bp = Blueprint("main", __name__)
@@ -63,11 +63,28 @@ def dashboard():
     return render_template("dashboard.html", tickets=tickets)
 
 
-@bp.route("/ticket/<int:ticket_id>")
+# Functionality 4: IT Desk updates a ticket's status and who it is assigned to (UPDATE ticket)
+@bp.route("/ticket/<int:ticket_id>", methods=["GET", "POST"])
 @login_required
 def ticket_detail(ticket_id):
     ticket = db.get_or_404(Ticket, ticket_id)
-    return render_template("ticket_detail.html", ticket=ticket)
+    form = UpdateTicketForm()
+    form.assigned_to.choices = [(0, "Not assigned")] + [
+        (u.it_user_id, u.full_name)
+        for u in ITUser.query.order_by(ITUser.full_name)
+    ]
+    if form.validate_on_submit():
+        ticket.status = form.status.data
+        # 0 means "Not assigned", which is stored as NULL
+        ticket.assigned_to = form.assigned_to.data or None
+        db.session.commit()
+        flash(f"Ticket {ticket.number} updated.")
+        return redirect(url_for("main.ticket_detail", ticket_id=ticket.ticket_id))
+    if not form.is_submitted():
+        # Show the ticket's current values in the dropdowns
+        form.status.data = ticket.status
+        form.assigned_to.data = ticket.assigned_to or 0
+    return render_template("ticket_detail.html", ticket=ticket, form=form)
 
 
 # Functionality 3: IT Desk login (checks the password against the hash in it_user)

@@ -12,4 +12,16 @@
     <dt>Assigned to</dt><dd>{{ ticket.assignee.full_name if ticket.assignee else 'Not assigned yet' }}</dd>
   </dl>
 </div>
+
+<h2>Update ticket</h2>
+<form method="post" class="panel form update" novalidate>
+  {{ form.hidden_tag() }}
+  {% for field in [form.status, form.assigned_to] %}
+  <label for="{{ field.id }}">{{ field.label.text }}
+    {{ field() }}
+    {% for error in field.errors %}<span class="err">{{ error }}</span>{% endfor %}
+  </label>
+  {% endfor %}
+  <div>{{ form.submit(class="btn") }}</div>
+</form>
 {% endblock %}
