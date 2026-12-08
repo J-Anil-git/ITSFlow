@@ -4,9 +4,6 @@ from app import db
 from app.forms import TicketForm
 from app.models import Department, Ticket
 
-from app import db
-from app.models import Ticket
-
 bp = Blueprint("main", __name__)
 
 
@@ -18,7 +15,6 @@ def index():
 @bp.route("/about")
 def about():
     return render_template("about.html")
-
 
 
 # Functionality 1: Staff log a ticket (INSERT into ticket)
@@ -43,6 +39,7 @@ def log_ticket():
 def ticket_sent(ticket_id):
     ticket = db.get_or_404(Ticket, ticket_id)
     return render_template("ticket_sent.html", ticket=ticket)
+
 
 # Functionality 2: IT Desk views all tickets and opens one (SELECT with joins)
 @bp.route("/dashboard")
