@@ -94,7 +94,7 @@ flask --app itsflow run
 
 Open http://127.0.0.1:5000 in your browser.
 
-To try the IT Desk pages, log in with one of the sample accounts, for example username `abyrne` and password `ChangeMe123!` (every sample account uses this password, see `populate_db.py`).
+To try the IT Desk pages, log in with one of the sample accounts, for example username `janil` and password `ITSFlow1234` (every sample account uses this password, see `populate_db.py`).
 
 ## Running the tests
 

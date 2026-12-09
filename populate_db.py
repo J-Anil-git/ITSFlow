@@ -14,7 +14,7 @@ from config import DB_HOST, DB_NAME, DB_PASSWORD, DB_PORT, DB_USER
 
 DATA = Path(__file__).parent / "data"
 # Every sample IT Desk account gets this password until real accounts exist.
-DEFAULT_PASSWORD = "ChangeMe123!"
+DEFAULT_PASSWORD = "ITSFlow1234"
 
 
 def read_csv(name):
