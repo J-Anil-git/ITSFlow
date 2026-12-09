@@ -1,0 +1,36 @@
+# Runs ITS Flow with its PostgreSQL database.
+# Start:  docker compose up --build
+# First time only, create and fill the database:
+#   docker compose exec web python initialise_db.py
+#   docker compose exec web python populate_db.py
+# The database name, user and password come from the .env file.
+services:
+  db:
+    image: postgres:18
+    container_name: itsflow-db
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      retries: 10
+
+  web:
+    build: .
+    container_name: itsflow-web
+    ports:
+      - "5000:5000"
+    env_file: .env
+    environment:
+      DB_HOST: db      # inside Docker the database is reached by its service name
+      DB_PORT: "5432"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db_data:
